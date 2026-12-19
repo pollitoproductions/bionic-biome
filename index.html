@@ -2488,13 +2488,6 @@ function showVictoryScreen() {
 }
 
 function startGame() {
-  // Interstitial at run start (difficulty / START GAME pressed).
-  // Guarded: no-ops in browser and in app versions without the bridge method.
-  try {
-    if (window.Android && typeof window.Android.showInterstitial === 'function') {
-      window.Android.showInterstitial();
-    }
-  } catch (e) {}
   // Stop updating the revive button while in a run (it will be updated again upon game over)
   if (reviveButtonInterval) {
     clearInterval(reviveButtonInterval);
